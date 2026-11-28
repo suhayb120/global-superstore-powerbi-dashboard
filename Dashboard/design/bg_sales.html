@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden}
+body{font-family:'Segoe UI',sans-serif;color:#E8ECF4;position:relative;
+ background:
+  radial-gradient(900px 620px at 104% 108%, rgba(132,24,44,.55), transparent 62%),
+  radial-gradient(760px 520px at -6% -10%, rgba(52,70,112,.55), transparent 60%),
+  linear-gradient(135deg,#1A2132 0%,#131827 48%,#1C1219 100%);}
+.noise{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay}
+.eyebrow{position:absolute;left:28px;top:16px;font-size:9.5px;letter-spacing:.22em;color:#8A93A8;font-weight:600}
+.title{position:absolute;left:26px;top:28px;font-size:24px;font-weight:300;letter-spacing:.01em}
+.title b{font-weight:600}
+.title span{color:#5B6478;margin:0 8px;font-weight:200}
+.pill{position:absolute;background:rgba(20,26,40,.92);border:1px solid rgba(255,255,255,.07);border-radius:10px}
+.pill .lbl{position:absolute;left:12px;top:8px;font-size:10px;letter-spacing:.14em;color:#8A93A8;font-weight:600}
+.panel{position:absolute;background:#141A28;border:1px solid rgba(255,255,255,.06);border-radius:14px;
+ box-shadow:0 14px 34px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.045)}
+.panel h3{position:absolute;left:16px;top:12px;font-size:13px;font-weight:600}
+.panel p{position:absolute;left:16px;top:30px;font-size:10px;color:#8A93A8}
+.legend{position:absolute;right:16px;top:15px;}
+.legend.below{right:auto;left:16px;top:50px;}
+.legend{display:flex;gap:14px;font-size:10px;color:#8A93A8}
+.legend i{display:inline-block;width:16px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px;border-radius:2px}
+.colhdr{position:absolute;font-size:9.5px;color:#8A93A8;font-weight:600;letter-spacing:.06em;transform:translateX(-50%)}
+.kpi .lbl{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:10px;letter-spacing:.16em;color:#8A93A8;font-weight:600;text-transform:uppercase}
+.kpi .bar{position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:3px;width:44px;border-radius:3px 3px 0 0}
+.mini{position:absolute;background:#171E2E;border:1px solid rgba(255,255,255,.05);border-radius:10px}
+.mini .lbl{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:9.5px;letter-spacing:.12em;color:#8A93A8;font-weight:600;text-transform:uppercase}
+.mini .bar{position:absolute;left:12px;top:14px;width:6px;height:6px;border-radius:50%}
+.foot{position:absolute;left:28px;bottom:6px;font-size:8.5px;color:#5B6478;letter-spacing:.04em}
+</style></head><body>
+<svg class="noise" width="100%" height="100%"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div class='eyebrow'>GLOBAL SUPERSTORE &nbsp;·&nbsp; SALES REPORT</div>
+<div class='title'><b>Sales</b><span>|</span>Performance</div>
+<div class='pill' style='left:318px;top:22px;width:156px;height:32px'><div class='lbl'>FY</div></div>
+<div class='pill' style='left:488px;top:22px;width:372px;height:32px'><svg style='position:absolute;left:12px;top:8px' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='#19E3D3' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg><div class='lbl' style='left:34px'>SEARCH</div></div>
+<div class='pill' style='left:872px;top:20px;width:384px;height:36px'></div>
+<div class='panel' style='left:24px;top:72px;width:520px;height:308px'><h3>Sales trend</h3><p>Monthly, selected year vs prior year</p><div class='legend below'><span><i style='border-top:3px solid #19E3D3'></i>Actual</span><span><i style='border-top:3px dashed #5B6478'></i>Prior year</span></div></div>
+<div class='panel' style='left:24px;top:394px;width:520px;height:302px'><h3>Units sold</h3><p>Monthly, selected year vs prior year</p><div class='legend below'><span><i style='border-top:3px solid #FF8A3D'></i>Actual</span><span><i style='border-top:3px dashed #5B6478'></i>Prior year</span></div></div>
+<div class='panel' style='left:558px;top:72px;width:330px;height:308px'><h3>Sales by category</h3><p>Selected year</p></div>
+<div class='colhdr' style='left:662px;top:124px'>Actual</div>
+<div class='colhdr' style='left:788px;top:124px'>Δ PY</div>
+<div class='panel' style='left:558px;top:394px;width:330px;height:302px'><h3>Units by market</h3><p>Selected year</p></div>
+<div class='colhdr' style='left:662px;top:446px'>Actual</div>
+<div class='colhdr' style='left:788px;top:446px'>Δ PY</div>
+<div class='panel' style='left:902px;top:72px;width:354px;height:308px'><h3>Top 10 products</h3><p>By sales, selected year</p></div>
+<div class='panel' style='left:902px;top:394px;width:354px;height:302px'><h3>Bottom 10 products</h3><p>Biggest losses, selected year</p></div>
+<div class='foot'>Source: Global Superstore orders, 2011–2014 &nbsp;·&nbsp; 51,290 order lines &nbsp;·&nbsp; Δ PY = change vs prior year</div></body></html>

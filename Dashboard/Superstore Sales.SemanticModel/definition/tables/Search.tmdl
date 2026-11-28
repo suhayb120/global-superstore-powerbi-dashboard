@@ -1,0 +1,40 @@
+table Search
+	lineageTag: 7e350bbe-e056-49f7-a426-1a3d1babaf69
+
+	column Search
+		dataType: string
+		lineageTag: 5b63de02-c2cb-473e-9ea8-a5af647f4cc7
+		summarizeBy: none
+		sourceColumn: Search
+		sortByColumn: Sort
+
+	column Term
+		dataType: string
+		lineageTag: 1f80ba75-3364-4adf-80b2-65946f38bb05
+		summarizeBy: none
+		sourceColumn: Term
+
+	column Kind
+		dataType: string
+		lineageTag: a7c70562-8346-4979-89e2-2ce74226dfb5
+		summarizeBy: none
+		sourceColumn: Kind
+
+	column Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8417ba52-560b-492b-a19d-d649bbf0acbb
+		summarizeBy: none
+		sourceColumn: Sort
+
+	partition Search = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "search_terms.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Search", type text}, {"Term", type text}, {"Kind", type text}, {"Sort", Int64.Type}}, "en-US")
+				in
+				    Typed
+

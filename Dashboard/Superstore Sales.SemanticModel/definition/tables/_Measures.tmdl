@@ -1,0 +1,520 @@
+table _Measures
+	lineageTag: d836cc62-ae4f-43dc-9c08-253635a274b8
+
+	measure Sales = SUM(Sales[Sales])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+		lineageTag: 481ae5f8-39fa-4400-9a76-0217d31f436a
+
+	measure Profit = SUM(Sales[Profit])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+		lineageTag: 68357097-5b81-4d35-b1f0-e92cc6a70a1b
+
+	measure Units = SUM(Sales[Quantity])
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: d8e45363-dd35-49a3-a531-fe6a63bd662d
+
+	measure Orders = DISTINCTCOUNT(Sales[Order ID])
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 03114ec4-0b29-4236-ba4f-eb15b012e807
+
+	measure Customers = DISTINCTCOUNT(Sales[CustomerKey])
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: c7ecb07e-d15d-44f5-a74b-0d15439fa4bd
+
+	measure 'Returned Orders' = CALCULATE(DISTINCTCOUNT(Sales[Order ID]), Sales[Returned] = 1)
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 8f2850a0-9dfa-4c6c-a0b2-724b12cc9388
+
+	measure 'Latest Year' = YEAR(CALCULATE(MAX(Sales[Order Date]), REMOVEFILTERS()))
+		formatString: 0
+		displayFolder: Time
+		lineageTag: 9469fc0c-8654-4ffd-8b40-4cdfe5a29f47
+
+	measure 'Selected Year' = IF(ISFILTERED('Date'[Year]), MAX('Date'[Year]), [Latest Year])
+		formatString: 0
+		displayFolder: Time
+		lineageTag: 2e55f38b-8f48-4799-bf91-efb431334425
+
+	measure 'Sales CY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Sales], 'Date'[Year] = y)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Sales
+		lineageTag: 4b44535e-8532-42ea-8f4f-19de5dd19d03
+
+	measure 'Sales PY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Sales], 'Date'[Year] = y - 1)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Sales
+		lineageTag: 330b6ec4-74fd-42f9-8f96-b40823d13c71
+
+	measure 'Sales Δ PY' = IF(NOT ISBLANK([Sales PY]), [Sales CY] - [Sales PY])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Sales
+		lineageTag: 82854b6d-3676-4e81-b95f-7582c85ab614
+
+	measure 'Sales Δ PY %' = DIVIDE([Sales CY] - [Sales PY], [Sales PY])
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: Sales
+		lineageTag: 6fbf0f18-e258-4e15-8d00-9316e2d3ec79
+
+	measure 'Sales Δ PY Color' = IF([Sales CY] - [Sales PY] < 0, "#FF4D5E", "#19E3D3")
+		displayFolder: Sales
+		lineageTag: e6abc9d8-4daf-4bb3-b124-9207638beead
+
+	measure 'Sales Δ PY Label' =
+			VAR p = [Sales Δ PY %]
+			RETURN IF(ISBLANK([Sales PY]), "no prior year", FORMAT(p, "▲ 0.0%;▼ 0.0%;0.0%") & " vs PY")
+		displayFolder: Sales
+		lineageTag: 81516add-7902-496a-8820-74bb44dbd6d8
+
+	measure 'Profit CY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Profit], 'Date'[Year] = y)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Profit
+		lineageTag: 71760276-e236-4e47-8990-85691582b05f
+
+	measure 'Profit PY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Profit], 'Date'[Year] = y - 1)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Profit
+		lineageTag: bdfd318a-f7c6-4e19-a1d0-d50878d9d653
+
+	measure 'Profit Δ PY' = IF(NOT ISBLANK([Profit PY]), [Profit CY] - [Profit PY])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Profit
+		lineageTag: 00374692-cc01-402d-8f38-c4b21e1aa199
+
+	measure 'Profit Δ PY %' = DIVIDE([Profit CY] - [Profit PY], [Profit PY])
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: Profit
+		lineageTag: 7c1c29e7-6e6e-4020-b1fc-042ffc5387dc
+
+	measure 'Profit Δ PY Color' = IF([Profit CY] - [Profit PY] < 0, "#FF4D5E", "#19E3D3")
+		displayFolder: Profit
+		lineageTag: 8dab7e85-511b-4584-82fb-9489271ce111
+
+	measure 'Profit Δ PY Label' =
+			VAR p = [Profit Δ PY %]
+			RETURN IF(ISBLANK([Profit PY]), "no prior year", FORMAT(p, "▲ 0.0%;▼ 0.0%;0.0%") & " vs PY")
+		displayFolder: Profit
+		lineageTag: 19738f5f-69ae-4db0-a84f-ecbd6d5584bf
+
+	measure 'Units CY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Units], 'Date'[Year] = y)
+		formatString: #,0
+		displayFolder: Units
+		lineageTag: 95bfd216-0e2b-4fe7-9ecb-8f9c1acfb317
+
+	measure 'Units PY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Units], 'Date'[Year] = y - 1)
+		formatString: #,0
+		displayFolder: Units
+		lineageTag: 96d0acb2-e01c-4a7c-ba4a-1bc8a29de400
+
+	measure 'Units Δ PY' = IF(NOT ISBLANK([Units PY]), [Units CY] - [Units PY])
+		formatString: #,0
+		displayFolder: Units
+		lineageTag: e9214911-9a72-40bd-af22-b30a4c3c4de4
+
+	measure 'Units Δ PY %' = DIVIDE([Units CY] - [Units PY], [Units PY])
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: Units
+		lineageTag: b3640086-dfe8-457b-a5d7-12fe5c8330cb
+
+	measure 'Units Δ PY Color' = IF([Units CY] - [Units PY] < 0, "#FF4D5E", "#19E3D3")
+		displayFolder: Units
+		lineageTag: 8b62ab5d-c2e4-404a-a5c9-32021fe8a3bc
+
+	measure 'Units Δ PY Label' =
+			VAR p = [Units Δ PY %]
+			RETURN IF(ISBLANK([Units PY]), "no prior year", FORMAT(p, "▲ 0.0%;▼ 0.0%;0.0%") & " vs PY")
+		displayFolder: Units
+		lineageTag: 53ed5171-45cd-43d3-836f-4a6352cc98ce
+
+	measure 'Orders CY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Orders], 'Date'[Year] = y)
+		formatString: #,0
+		displayFolder: Orders
+		lineageTag: 71a38ceb-99c5-4ad2-a204-f926edc04f5a
+
+	measure 'Orders PY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Orders], 'Date'[Year] = y - 1)
+		formatString: #,0
+		displayFolder: Orders
+		lineageTag: 8069c0a6-2be7-437b-94db-21ccc2666196
+
+	measure 'Orders Δ PY' = IF(NOT ISBLANK([Orders PY]), [Orders CY] - [Orders PY])
+		formatString: #,0
+		displayFolder: Orders
+		lineageTag: 7a4a25f0-6a82-4d94-9ad4-e5d7cea6a856
+
+	measure 'Orders Δ PY %' = DIVIDE([Orders CY] - [Orders PY], [Orders PY])
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: Orders
+		lineageTag: af24517e-7804-47b8-8580-0fec29d4df37
+
+	measure 'Orders Δ PY Color' = IF([Orders CY] - [Orders PY] < 0, "#FF4D5E", "#19E3D3")
+		displayFolder: Orders
+		lineageTag: 4c40a802-8605-467f-a32b-169629f48d8c
+
+	measure 'Orders Δ PY Label' =
+			VAR p = [Orders Δ PY %]
+			RETURN IF(ISBLANK([Orders PY]), "no prior year", FORMAT(p, "▲ 0.0%;▼ 0.0%;0.0%") & " vs PY")
+		displayFolder: Orders
+		lineageTag: 531bde37-d114-4e25-8754-343b96f01a52
+
+	measure 'Customers CY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Customers], 'Date'[Year] = y)
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: b2c4a35b-b3cb-455a-8701-612ae2ad2524
+
+	measure 'Customers PY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Customers], 'Date'[Year] = y - 1)
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 25ad62a6-9265-44e5-8209-e9aad8d8219a
+
+	measure 'Customers Δ PY' = IF(NOT ISBLANK([Customers PY]), [Customers CY] - [Customers PY])
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 9c1d7f65-9f03-4215-aaeb-aaa66a9202ee
+
+	measure 'Customers Δ PY %' = DIVIDE([Customers CY] - [Customers PY], [Customers PY])
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: Customers
+		lineageTag: ebe29e54-0af0-40ad-95d6-2839bf1f578a
+
+	measure 'Customers Δ PY Color' = IF([Customers CY] - [Customers PY] < 0, "#FF4D5E", "#19E3D3")
+		displayFolder: Customers
+		lineageTag: 3cfbe9f4-bc67-4093-b8bd-0316878ad433
+
+	measure 'Customers Δ PY Label' =
+			VAR p = [Customers Δ PY %]
+			RETURN IF(ISBLANK([Customers PY]), "no prior year", FORMAT(p, "▲ 0.0%;▼ 0.0%;0.0%") & " vs PY")
+		displayFolder: Customers
+		lineageTag: c1af0f56-aabc-4134-8b99-f0bc91c64b24
+
+	measure 'Margin CY' = DIVIDE([Profit CY], [Sales CY])
+		formatString: 0.0%
+		displayFolder: Margin
+		lineageTag: 999f9232-9b2f-47c1-bb08-6dfb573c4d6c
+
+	measure 'Margin PY' = DIVIDE([Profit PY], [Sales PY])
+		formatString: 0.0%
+		displayFolder: Margin
+		lineageTag: d405a12a-32b8-4082-bd55-763fe60a1763
+
+	measure 'Margin Δ PY Label' =
+			VAR d = ([Margin CY] - [Margin PY]) * 100
+			RETURN IF(ISBLANK([Margin PY]), "no prior year", FORMAT(d, "▲ 0.0;▼ 0.0;0.0") & " pts vs PY")
+		displayFolder: Margin
+		lineageTag: 63a820c1-fb8b-427c-8ea4-c623014f035d
+
+	measure 'Margin Δ PY Color' = IF([Margin CY] < [Margin PY], "#FF4D5E", "#19E3D3")
+		displayFolder: Margin
+		lineageTag: 828f0004-3ee8-4667-a950-d420faaaa288
+
+	measure 'Margin Gauge Max' = 0.2
+		formatString: 0%
+		displayFolder: Margin
+		lineageTag: 5f679ab8-4762-4709-bcdb-29675211de67
+
+	measure 'AOV CY' = DIVIDE([Sales CY], [Orders CY])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Operations
+		lineageTag: 0f7d205e-73f6-4a88-ba3f-a9b5b5364546
+
+	measure 'Return Rate CY' =
+			VAR y = [Selected Year]
+			RETURN DIVIDE(CALCULATE([Returned Orders], 'Date'[Year] = y), [Orders CY])
+		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 291875dd-a324-488d-b19a-a096097831a5
+
+	measure 'Return Rate PY' =
+			VAR y = [Selected Year]
+			RETURN DIVIDE(CALCULATE([Returned Orders], 'Date'[Year] = y - 1), [Orders PY])
+		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 03cd2af7-ed2e-434e-80a8-2d6557816e75
+
+	measure 'Return Rate Δ PY Label' =
+			VAR d = ([Return Rate CY] - [Return Rate PY]) * 100
+			RETURN IF(ISBLANK([Return Rate PY]), "no prior year", FORMAT(d, "▲ 0.0;▼ 0.0;0.0") & " pts vs PY")
+		displayFolder: Operations
+		lineageTag: f2684051-2b5c-4d31-ab82-d924c3027d7c
+
+	measure 'Return Rate Δ PY Color' = IF([Return Rate CY] > [Return Rate PY], "#FF4D5E", "#19E3D3")
+		displayFolder: Operations
+		lineageTag: a3b72aea-f7ae-4852-acd6-ecd951a92b98
+
+	measure 'Avg Ship Days CY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE(AVERAGE(Sales[Ship Days]), 'Date'[Year] = y)
+		formatString: 0.0
+		displayFolder: Operations
+		lineageTag: 3f652ac8-985a-434f-a497-3e96e3f981f0
+
+	measure 'Avg Discount CY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE(AVERAGE(Sales[Discount]), 'Date'[Year] = y)
+		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 1628a9e2-20c4-47d2-b10a-cbb1c7598e43
+
+	measure 'Annual Bar Color' = IF(MAX('Date'[Year]) = [Latest Year], "#19E3D3", "#3A4359")
+		displayFolder: Formatting
+		lineageTag: 7c39d44a-dc33-4490-8f86-6c11198293ca
+
+	measure 'Profit Color' = IF([Profit CY] < 0, "#FF4D5E", "#6C5CFF")
+		displayFolder: Formatting
+		lineageTag: 3aaf966d-0038-4eaf-a50b-ac9812e4069a
+
+	measure 'New Customers CY' =
+			VAR y = [Selected Year]
+			RETURN
+			    CALCULATE(
+			        VAR lo = MIN('Date'[Date])
+			        VAR hi = MAX('Date'[Date])
+			        RETURN COUNTROWS(FILTER(Customer, Customer[First Order Date] >= lo && Customer[First Order Date] <= hi)),
+			        'Date'[Year] = y
+			    ) + 0
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 57385eae-6087-468b-b3cf-e2722c4c9d71
+
+	measure 'Returning Customers CY' = [Customers CY] - [New Customers CY]
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 0c6d198c-e59e-46f7-90d9-335a058be518
+
+	measure 'New Customers Label' = FORMAT(DIVIDE([New Customers CY], [Customers CY]), "0.0%") & " of active customers"
+		displayFolder: Customers
+		lineageTag: f662d7ce-7f43-40a1-86ef-950c3c26d1eb
+
+	measure 'Retention Rate CY' =
+			VAR y = [Selected Year]
+			VAR pyC = CALCULATETABLE(VALUES(Sales[CustomerKey]), 'Date'[Year] = y - 1)
+			VAR cyC = CALCULATETABLE(VALUES(Sales[CustomerKey]), 'Date'[Year] = y)
+			RETURN DIVIDE(COUNTROWS(INTERSECT(pyC, cyC)), COUNTROWS(pyC))
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 2a9fbf6b-2358-4be5-87e8-1c48cccc4736
+
+	measure 'Retention Display' = IF(ISBLANK([Retention Rate CY]), "–", FORMAT([Retention Rate CY], "0.0%"))
+		displayFolder: Customers
+		lineageTag: 855d66fc-92a0-4c6f-ad1a-41d5c9bdad08
+
+	measure 'Retention Label' = IF(ISBLANK([Customers PY]), "no prior year", "of " & FORMAT([Customers PY], "#,0") & " PY customers bought again")
+		displayFolder: Customers
+		lineageTag: bfd874fb-2490-46c9-a5db-f5d60ef01776
+
+	measure 'Sales per Customer CY' = DIVIDE([Sales CY], [Customers CY])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Customers
+		lineageTag: 2035403d-8542-47ca-a674-e8dd1e7198f2
+
+	measure 'Sales per Customer PY' = DIVIDE([Sales PY], [Customers PY])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Customers
+		lineageTag: c213d8ef-d3d5-4d8f-90c8-68dfc9a57458
+
+	measure 'Sales per Customer Δ PY %' = DIVIDE([Sales per Customer CY] - [Sales per Customer PY], [Sales per Customer PY])
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: Customers
+		lineageTag: 87d7fc84-b930-49f0-991d-5b6b1cd4e207
+
+	measure 'Sales per Customer Δ PY Label' =
+			VAR p = [Sales per Customer Δ PY %]
+			RETURN IF(ISBLANK([Sales per Customer PY]), "no prior year", FORMAT(p, "▲ 0.0%;▼ 0.0%;0.0%") & " vs PY")
+		displayFolder: Customers
+		lineageTag: 07b89374-6436-47e0-ad3e-cd5688b4d416
+
+	measure 'Sales per Customer Δ PY Color' = IF([Sales per Customer CY] < [Sales per Customer PY], "#FF4D5E", "#19E3D3")
+		displayFolder: Customers
+		lineageTag: 0906c16e-c4c8-45d6-b228-fccc89f9947f
+
+	measure 'Orders per Customer CY' = DIVIDE([Orders CY], [Customers CY])
+		formatString: 0.00
+		displayFolder: Customers
+		lineageTag: 96262b2b-486b-4da6-a4bd-218cdbbed400
+
+	measure 'Orders per Customer PY' = DIVIDE([Orders PY], [Customers PY])
+		formatString: 0.00
+		displayFolder: Customers
+		lineageTag: 498053df-05ff-40be-ae0a-94eb5ac9a9e4
+
+	measure 'Orders per Customer Δ PY %' = DIVIDE([Orders per Customer CY] - [Orders per Customer PY], [Orders per Customer PY])
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: Customers
+		lineageTag: 976ac547-6527-4f98-9784-b1f9c7952805
+
+	measure 'Orders per Customer Δ PY Label' =
+			VAR p = [Orders per Customer Δ PY %]
+			RETURN IF(ISBLANK([Orders per Customer PY]), "no prior year", FORMAT(p, "▲ 0.0%;▼ 0.0%;0.0%") & " vs PY")
+		displayFolder: Customers
+		lineageTag: bff502db-f8e3-40b4-a35f-7ebc66c4fd99
+
+	measure 'Orders per Customer Δ PY Color' = IF([Orders per Customer CY] < [Orders per Customer PY], "#FF4D5E", "#19E3D3")
+		displayFolder: Customers
+		lineageTag: c5f896ae-8903-4339-b389-9d02eb77adaf
+
+	measure 'Products Sold' = DISTINCTCOUNT(Sales[ProductKey])
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 45308422-80ed-409a-ad35-80729700525a
+
+	measure 'Gross Sales Amount' = SUM(Sales[Gross Sales])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Base
+		lineageTag: 9edd0f10-4340-4508-bc59-90ca92da578f
+
+	measure 'Products Sold CY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Products Sold], 'Date'[Year] = y)
+		formatString: #,0
+		displayFolder: Products Sold
+		lineageTag: 91270b48-68bf-4f81-8979-59581ebb5242
+
+	measure 'Products Sold PY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Products Sold], 'Date'[Year] = y - 1)
+		formatString: #,0
+		displayFolder: Products Sold
+		lineageTag: 4ff5c5fe-5bf2-4e59-9fdf-b5552edefe20
+
+	measure 'Products Sold Δ PY' = IF(NOT ISBLANK([Products Sold PY]), [Products Sold CY] - [Products Sold PY])
+		formatString: #,0
+		displayFolder: Products Sold
+		lineageTag: 9c3e148b-614e-494b-b33c-75ff12dfba1e
+
+	measure 'Products Sold Δ PY %' = DIVIDE([Products Sold CY] - [Products Sold PY], [Products Sold PY])
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: Products Sold
+		lineageTag: 0db46b76-138e-4239-9c37-14122175d81f
+
+	measure 'Products Sold Δ PY Color' = IF([Products Sold CY] - [Products Sold PY] < 0, "#FF4D5E", "#19E3D3")
+		displayFolder: Products Sold
+		lineageTag: 83ab9143-bf21-452d-aa8b-42da794725c9
+
+	measure 'Products Sold Δ PY Label' =
+			VAR p = [Products Sold Δ PY %]
+			RETURN IF(ISBLANK([Products Sold PY]), "no prior year", FORMAT(p, "▲ 0.0%;▼ 0.0%;0.0%") & " vs PY")
+		displayFolder: Products Sold
+		lineageTag: aaade0cd-5aaa-4ab8-86f3-b4cb095a7f8c
+
+	measure 'Gross Sales Amount CY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Gross Sales Amount], 'Date'[Year] = y)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Gross Sales Amount
+		lineageTag: d85ef8c6-28d3-4bf6-b4bd-bddfe7f4ce37
+
+	measure 'Gross Sales Amount PY' =
+			VAR y = [Selected Year]
+			RETURN CALCULATE([Gross Sales Amount], 'Date'[Year] = y - 1)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Gross Sales Amount
+		lineageTag: b28546ec-6abd-41c4-8079-fd8b42a85be9
+
+	measure 'Gross Sales Amount Δ PY' = IF(NOT ISBLANK([Gross Sales Amount PY]), [Gross Sales Amount CY] - [Gross Sales Amount PY])
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Gross Sales Amount
+		lineageTag: 37706c60-8bd5-49f5-b569-7798e7195814
+
+	measure 'Gross Sales Amount Δ PY %' = DIVIDE([Gross Sales Amount CY] - [Gross Sales Amount PY], [Gross Sales Amount PY])
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: Gross Sales Amount
+		lineageTag: 5fd398c2-c68b-4ff9-b550-e1b2993bcefe
+
+	measure 'Gross Sales Amount Δ PY Color' = IF([Gross Sales Amount CY] - [Gross Sales Amount PY] < 0, "#FF4D5E", "#19E3D3")
+		displayFolder: Gross Sales Amount
+		lineageTag: 935a7238-ea5e-40a2-91fd-e9fb3e7c5cbd
+
+	measure 'Gross Sales Amount Δ PY Label' =
+			VAR p = [Gross Sales Amount Δ PY %]
+			RETURN IF(ISBLANK([Gross Sales Amount PY]), "no prior year", FORMAT(p, "▲ 0.0%;▼ 0.0%;0.0%") & " vs PY")
+		displayFolder: Gross Sales Amount
+		lineageTag: 7d9d91a5-ee33-4bb8-b5b1-25bf070afcb9
+
+	measure 'ASP CY' = DIVIDE([Sales CY], [Units CY])
+		formatString: \$#,0.00
+		displayFolder: Products
+		lineageTag: fb9c1c61-894d-4d66-a2a7-4da37794c98c
+
+	measure 'ASP PY' = DIVIDE([Sales PY], [Units PY])
+		formatString: \$#,0.00
+		displayFolder: Products
+		lineageTag: a7375f55-f7ff-4772-ae41-4492437c93c2
+
+	measure 'ASP Δ PY Label' =
+			VAR p = DIVIDE([ASP CY] - [ASP PY], [ASP PY])
+			RETURN IF(ISBLANK([ASP PY]), "no prior year", FORMAT(p, "▲ 0.0%;▼ 0.0%;0.0%") & " vs PY")
+		displayFolder: Products
+		lineageTag: cf3c0714-9fda-43ed-b729-7868a204e6a2
+
+	measure 'ASP Δ PY Color' = IF([ASP CY] < [ASP PY], "#FF4D5E", "#19E3D3")
+		displayFolder: Products
+		lineageTag: b6c0ab66-dc35-4e81-8c45-546ce321b6f2
+
+	measure 'Discount Cost CY' = [Gross Sales Amount CY] - [Sales CY]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Products
+		lineageTag: 44348d77-684e-4e69-b505-416e5a630f3c
+
+	measure 'Discount Label' =
+			VAR d = [Discount Cost CY]
+			RETURN
+			    SWITCH(TRUE(),
+			        d >= 1000000, "$" & FORMAT(d / 1000000, "0.00") & "M",
+			        d >= 1000, "$" & FORMAT(d / 1000, "0.0") & "K",
+			        "$" & FORMAT(d, "0")
+			    ) & " given away in discounts"
+		displayFolder: Products
+		lineageTag: b2f60bce-d34a-4987-88d0-5ce9c49ddfa0
+
+	measure 'Loss-making Products CY' =
+			VAR y = [Selected Year]
+			RETURN
+			    CALCULATE(
+			        COUNTROWS(FILTER(VALUES(Sales[ProductKey]), CALCULATE(SUM(Sales[Profit])) < 0)),
+			        'Date'[Year] = y
+			    ) + 0
+		formatString: #,0
+		displayFolder: Products
+		lineageTag: d4383930-691e-4300-aa98-c034478ba970
+
+	measure 'Loss-making Label' = FORMAT(DIVIDE([Loss-making Products CY], [Products Sold CY]), "0.0%") & " of products sold"
+		displayFolder: Products
+		lineageTag: 7a1466a5-1a86-430b-b855-e6635f0f3082
+
+	column Column
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 311f6bdd-9abe-41fb-9e7d-ac8b991c67b7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Column", 0)
+

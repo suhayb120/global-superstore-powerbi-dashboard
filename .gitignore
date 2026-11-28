@@ -1,0 +1,16 @@
+# Power BI project: local-only files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# headless-browser profile used to render page backgrounds (private, machine-specific)
+Dashboard/design/.edge-profile/
+
+# draft social post text (images are kept for the README)
+Dashboard/linkedin/post.md
+
+# Python / OS noise
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+~$*

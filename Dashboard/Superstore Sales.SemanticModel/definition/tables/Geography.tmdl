@@ -1,0 +1,60 @@
+table Geography
+	lineageTag: baa3f2b9-1c5a-4d96-9e28-089a503dfb41
+
+	column GeoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 15268435-9fe7-4c23-887d-b67ec524480a
+		summarizeBy: none
+		sourceColumn: GeoKey
+
+	column City
+		dataType: string
+		lineageTag: 7f6625aa-a17b-4e12-96aa-41de42018e6c
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 89241b3b-fddc-4077-85c9-7904fa2cb314
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+	column Country
+		dataType: string
+		lineageTag: 03186cb2-1b23-4284-8013-89e929b55c3f
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Market
+		dataType: string
+		lineageTag: b6ce1e40-f9a6-45d3-942b-cde3ee920b99
+		summarizeBy: none
+		sourceColumn: Market
+
+	column Region
+		dataType: string
+		lineageTag: dcd969e2-7014-4c68-a40d-fe7b85df51a9
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Manager
+		dataType: string
+		lineageTag: 49f67031-f261-4ae3-8530-826f27f369e7
+		summarizeBy: none
+		sourceColumn: Manager
+
+	partition Geography = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_geography.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"GeoKey", Int64.Type}, {"City", type text}, {"State", type text}, {"Country", type text}, {"Market", type text}, {"Region", type text}, {"Manager", type text}}, "en-US")
+				in
+				    Typed
+

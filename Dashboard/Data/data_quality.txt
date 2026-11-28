@@ -1,0 +1,14 @@
+Sheets: ['Orders', 'Sheet1', 'Returns', 'People']
+Orders rows read: 51290 | Returns rows: 1173 | People rows (non-blank): 13
+Managers by region: {'Central': 'Anna Andreadi', 'South': 'Chuck Magee', 'East': 'Kelly Williams', 'West': 'Matt Collister', 'Africa': 'Deborah Brumfield', 'EMEA': 'Larry Hughes', 'Canada': 'Nicole Hansen', 'Caribbean': 'Giulietta Dortch', 'Central Asia': 'Nora Preis', 'North': 'Jack Lebron', 'North Asia': 'Shirley Daniels', 'Oceania': 'Anthony Jacobs', 'Southeast Asia': 'Alejandro Ballentine'}
+Removed exact duplicate lines: 0 | Dropped rows missing Order ID/Date: 0
+Fact rows written: 51290
+Products: 10768 (distinct Product ID: 10292 - IDs reused across names, so ProductKey = ID+Name)
+Customers: 1590 | Geographies: 3819
+Order dates: 2011-01-01 -> 2014-12-31
+Years: {'2011': 8998, '2012': 10962, '2013': 13799, '2014': 17531}
+Lines shipped before ordered (data error): 0
+Returned lines: 3050 across 1172 orders
+Markets: {'US': 604, 'APAC': 691, 'EU': 1071, 'Africa': 316, 'EMEA': 450, 'LATAM': 641, 'Canada': 46}
+Total sales: 12,642,501.91 | Total profit: 1,467,457.29
+Search terms: 34111 | Search bridge rows: 501285

@@ -1,0 +1,28 @@
+table SearchBridge
+	lineageTag: 0e269aad-bd4f-4ca2-a6bc-4ffb7a7794e6
+
+	column 'Line ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 88e6e30e-7243-4c50-954b-9b00dc891159
+		summarizeBy: none
+		sourceColumn: Line ID
+
+	column Search
+		dataType: string
+		isHidden
+		lineageTag: 75a0e264-0a51-42fa-bf02-40bb1b69308b
+		summarizeBy: none
+		sourceColumn: Search
+
+	partition SearchBridge = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "search_bridge.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Line ID", Int64.Type}, {"Search", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,35 @@
+relationship dfbad0c5-3d73-5ac0-8012-542a194c5cf5
+	fromColumn: Sales.ProductKey
+	toColumn: Product.ProductKey
+
+relationship 90edd39e-45f2-585d-bbdc-ac65ac0a370f
+	fromColumn: Sales.CustomerKey
+	toColumn: Customer.CustomerKey
+
+relationship 6b0e9bb5-ad5f-537b-af8f-f28104acdd09
+	fromColumn: Sales.GeoKey
+	toColumn: Geography.GeoKey
+
+relationship d44d68da-27d0-53ad-b6e9-b797fd6b6a34
+	fromColumn: Sales.'Order Date'
+	toColumn: Date.Date
+
+relationship 9735d607-6765-501f-a818-d08ea0e98f71
+	fromColumn: SearchBridge.Search
+	toColumn: Search.Search
+
+relationship 02c84be4-bce1-5ff9-a5af-179f65002700
+	crossFilteringBehavior: bothDirections
+	fromColumn: SearchBridge.'Line ID'
+	toColumn: Sales.'Line ID'
+
+relationship b9afd653-3739-4269-8887-53b9e133b716
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sales.'Ship Date'
+	toColumn: LocalDateTable_d6f6dff0-5950-4e4a-8439-d060e53aa3fe.Date
+
+relationship c954df54-be7a-42ee-947b-445d1ea54e23
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customer.'First Order Date'
+	toColumn: LocalDateTable_83510620-9a56-4bda-bb86-6e55ca1bbe11.Date
+

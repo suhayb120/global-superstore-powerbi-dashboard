@@ -1,0 +1,58 @@
+table Customer
+	lineageTag: a84bdb53-84ba-4889-aba3-982b5f6d6506
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c20e5b6f-a43a-40f2-9158-ef4904d15c18
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 90c4f17a-0916-4cb2-82e8-65ca2f3aa543
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 474d6445-175e-4892-9f3a-edcdba265e9e
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+	column Segment
+		dataType: string
+		lineageTag: 8a4e3396-1c7f-4000-a23f-58833f2987c8
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column 'First Order Date' = CALCULATE(MIN(Sales[Order Date]))
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: e003e120-1a92-4b40-b493-14291d1d21ea
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: c954df54-be7a-42ee-947b-445d1ea54e23
+			defaultHierarchy: LocalDateTable_83510620-9a56-4bda-bb86-6e55ca1bbe11.'Date Hierarchy'
+
+	column 'First Order Year' = YEAR(Customer[First Order Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: 938b61a5-5f5b-41d0-b091-65c42e504c64
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_customer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CustomerKey", Int64.Type}, {"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}}, "en-US")
+				in
+				    Typed
+

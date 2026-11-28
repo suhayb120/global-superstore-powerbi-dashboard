@@ -1,0 +1,148 @@
+table Sales
+	lineageTag: 719cec08-7814-43ba-b1ea-919ae01ba153
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: cc6ba86f-53e9-450b-948f-035b4255c908
+		summarizeBy: none
+		sourceColumn: Order ID
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 0108cec9-b315-4569-9f2d-5255b91b3384
+		summarizeBy: none
+		sourceColumn: Order Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: fc17c2c9-89de-403c-bc07-ced6798027fd
+		summarizeBy: none
+		sourceColumn: Ship Date
+
+		variation Variation
+			isDefault
+			relationship: b9afd653-3739-4269-8887-53b9e133b716
+			defaultHierarchy: LocalDateTable_d6f6dff0-5950-4e4a-8439-d060e53aa3fe.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Ship Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: e8df44db-3c0d-4268-b6ef-d15a600fe4b8
+		summarizeBy: sum
+		sourceColumn: Ship Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ship Mode'
+		dataType: string
+		lineageTag: badeb888-cd0d-455c-90ba-4099292dbf01
+		summarizeBy: none
+		sourceColumn: Ship Mode
+
+	column 'Order Priority'
+		dataType: string
+		lineageTag: 710dcc50-eca1-4e12-bcbe-2daa838e16a2
+		summarizeBy: none
+		sourceColumn: Order Priority
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1755305b-49ca-4174-a970-25b72e4b1277
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2f38bdff-2224-4fcf-9c71-f16752f1b5f0
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column GeoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2c9d80a3-dd4f-468f-aa82-9646627933a7
+		summarizeBy: none
+		sourceColumn: GeoKey
+
+	column Sales
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 6ba6aa11-e368-4c7a-8fd7-f89d444beb44
+		summarizeBy: sum
+		sourceColumn: Sales
+
+	column Quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3252a288-c650-4e04-9ccf-c9bdf0d46587
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column Discount
+		dataType: double
+		formatString: 0%
+		lineageTag: 5affc15d-e020-4f89-9bb8-dc2659e0ddaa
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 2386e9b8-8ed0-4232-b98f-1bc4077c5e5e
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+	column 'Shipping Cost'
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: e356b90d-8b67-4f9e-87b1-10fbf35a8263
+		summarizeBy: sum
+		sourceColumn: Shipping Cost
+
+	column Profit
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: dc7ff71e-fe34-4c08-961a-c577ad4ebd42
+		summarizeBy: sum
+		sourceColumn: Profit
+
+	column Returned
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f65209a-73b4-4e42-a003-79f498300c5c
+		summarizeBy: sum
+		sourceColumn: Returned
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7137c31e-5fe0-48f9-bb06-8ce2452bdbb0
+		summarizeBy: none
+		sourceColumn: Line ID
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Line ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type date}, {"Ship Days", Int64.Type}, {"Ship Mode", type text}, {"Order Priority", type text}, {"ProductKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"GeoKey", Int64.Type}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Gross Sales", type number}, {"Shipping Cost", type number}, {"Profit", type number}, {"Returned", Int64.Type}}, "en-US")
+				in
+				    Typed
+

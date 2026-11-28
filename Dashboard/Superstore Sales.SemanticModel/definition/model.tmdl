@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Sales","Product","Customer","Geography","Search","SearchBridge","DataFolder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Sales
+ref table Product
+ref table Customer
+ref table Geography
+ref table Date
+ref table _Measures
+ref table Search
+ref table SearchBridge
+ref table DateTableTemplate_710ab905-b9d9-40aa-b660-6eda9e2078a5
+ref table LocalDateTable_d6f6dff0-5950-4e4a-8439-d060e53aa3fe
+ref table LocalDateTable_83510620-9a56-4bda-bb86-6e55ca1bbe11
+
+ref cultureInfo en-US
+

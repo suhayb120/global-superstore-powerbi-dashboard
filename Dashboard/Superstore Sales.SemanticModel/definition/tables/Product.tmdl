@@ -1,0 +1,45 @@
+table Product
+	lineageTag: a9b94f3e-f215-4d5e-b88c-4615b248b2f8
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2edb3221-a5f0-4677-a8ce-bc7d51c30a82
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 8b06b055-e66a-4451-97bc-2efce6ce37f6
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 2c16a92c-f025-48d5-9964-efc5c7611c21
+		summarizeBy: none
+		sourceColumn: Product Name
+
+	column Category
+		dataType: string
+		lineageTag: 5e8fefda-f6bf-4517-90ba-95cd0445d9c6
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 8fe6c26a-5df0-4f3a-b5ed-f951dd0c2f52
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ProductKey", Int64.Type}, {"Product ID", type text}, {"Product Name", type text}, {"Category", type text}, {"Sub-Category", type text}}, "en-US")
+				in
+				    Typed
+

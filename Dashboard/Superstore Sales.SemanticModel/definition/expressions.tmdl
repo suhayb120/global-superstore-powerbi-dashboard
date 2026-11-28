@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\shago\Desktop\Power Bi DB\Dashboard\Data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0dd63985-9d59-49e0-9b14-4f776e061b96
+
+	annotation PBI_ResultType = Text
+
